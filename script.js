@@ -169,7 +169,7 @@
   };
 
   const splitEls = $$('h1, .h2, .f-big');
-  const revSel = '.eyebrow,.intro,.hero-actions,.stage,.stat,.sec-head p,.filters,.pcard,.view-all,.tools,.tool-names,.small-label,.svc,.me-card,.bio > *,.faq details,.cta-sec p,.cta-row,.ccard,.alt-mail,.f-pill,.f-sub,.f-btn,.f-social,.f-top > .f-col,.f-bottom,.nf b,.nf p,.nf .btn';
+  const revSel = '.eyebrow,.lede,.hero-actions,.stage,.stat,.sec-head p,.filters,.pcard,.view-all,.tools,.tool-names,.small-label,.svc,.me-card,.bio > *,.faq details,.cta-sec p,.cta-row,.ccard,.alt-mail,.f-pill,.f-sub,.f-btn,.f-social,.f-top > .f-col,.f-bottom,.nf b,.nf p,.nf .btn';
   const revEls = $$(revSel);
 
   if (reduce) {
