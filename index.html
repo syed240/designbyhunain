@@ -1,133 +1,198 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Syed Muhammad Hunain — UI/UX Designer</title>
   <meta name="description" content="Syed Muhammad Hunain is a UI/UX designer making apps and websites that are easy to use.">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="author" content="Syed Muhammad Hunain">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Syed Muhammad Hunain">
+  <meta property="og:title" content="Syed Muhammad Hunain — UI/UX Designer">
+  <meta property="og:description" content="Syed Muhammad Hunain is a UI/UX designer making apps and websites that are easy to use.">
+  <meta property="og:image" content="assets/og-image.jpg?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Syed Muhammad Hunain, UI/UX designer">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="site.webmanifest">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Syed Muhammad Hunain","jobTitle":"UI/UX Designer","email":"mailto:syed.muhammad.hunain1@gmail.com","image":"assets/profile.jpg","sameAs":["https://www.linkedin.com/in/thesyedhuna13d/","https://www.behance.net/thesyedhuna13d"]}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="icon" href="favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.ico?v=2" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=2">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=2">
   <link rel="stylesheet" href="style.css">
-  <script>(function(){var r=document.documentElement;r.classList.add('js');try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(sessionStorage.getItem('pt')){sessionStorage.removeItem('pt');r.classList.add('pt-in')}else if(!sessionStorage.getItem('seen')){sessionStorage.setItem('seen','1');r.classList.add('intro')}}catch(e){}})()</script>
-</head>
-<body>
-  <header class="nav"><div class="wrap">
-    <a class="logo" href="index.html">Syed Muhammad Hunain</a>
-    <button class="menu-btn" aria-label="Toggle menu" aria-expanded="false">☰</button>
-    <nav id="menu">
-      <a href="index.html" class="active">Home</a>
-      <a href="about.html">About</a>
+  <script>(function(){var r=document.documentElement,d='.1s';r.classList.add('js');try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(sessionStorage.getItem('pt')){sessionStorage.removeItem('pt');r.classList.add('pt-in');d='.7s'}else if(!sessionStorage.getItem('seen')){sessionStorage.setItem('seen','1');r.classList.add('intro');d='2s'}}catch(e){}r.style.setProperty('--navd',d)})()</script>
+</head><body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav" id="nav">
+    <a class="brand" href="index.html" aria-label="Syed Muhammad Hunain, home"><img src="assets/avatar.jpg?v=2" alt="" width="38" height="38"><span>Syed Muhammad Hunain</span></a>
+    <nav class="nav-links" id="menu" aria-label="Main">
+      <a href="index.html" class="active" aria-current="page">Home</a>
       <a href="work.html">Work</a>
-      <a href="contact.html">Contact</a>
+      <a href="index.html#services">Services</a>
+      <a href="about.html">About me</a>
     </nav>
-    <button class="theme-btn" aria-label="Toggle dark mode">◐</button>
-  </div></header>
-
-  <main>
-    <section class="hero">
-      <div class="wrap">
+    <a class="nav-cta" href="contact.html">Contact</a>
+    <button class="dots" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><i></i><i></i><i></i></button>
+  </header>
+  <main id="main">
+    <section class="sec dark hero">
+      <div class="wrap hero-main">
         <div>
-          <p class="kicker">Syed Muhammad Hunain — UI/UX designer</p>
-          <h1>I make things <em>easy</em> to use.</h1>
-          <p class="lead">Apps and websites that <strong>make sense the first time</strong> someone opens them. I research, sketch, design and prototype — mostly in Figma.</p>
-          <div class="cta">
-            <a class="btn" href="work.html">See my work</a>
-            <a class="ulink" href="contact.html">Say hello</a>
+          <span class="eyebrow">UI/UX Designer</span>
+          <h1><span class="dim">I make apps and websites</span> easy to use.</h1>
+          <p class="intro"><span class="dim">UI/UX Designer with over 1 year of experience in websites and mobile apps.</span> I design clean interfaces, intuitive layouts and responsive screens that make sense the first time someone opens them.</p>
+          <div class="hero-actions">
+            <a class="pill-cta" href="contact.html"><img src="assets/avatar.jpg?v=2" alt="" width="46" height="46"><span>Contact me</span></a>
+            <a class="link" href="work.html">See my work</a>
           </div>
-          <div class="scroll-cue" aria-hidden="true"><span></span>Scroll</div>
         </div>
-        <figure class="photo">
-          <img src="assets/profile.jpg" alt="Syed Muhammad Hunain" width="1572" height="1001">
-          <div class="photo-ticker" aria-hidden="true"><div class="track"><div class="grp"><span>UI/UX Designer</span><span>UI/UX Designer</span><span>UI/UX Designer</span><span>UI/UX Designer</span><span>UI/UX Designer</span></div><div class="grp"><span>UI/UX Designer</span><span>UI/UX Designer</span><span>UI/UX Designer</span><span>UI/UX Designer</span><span>UI/UX Designer</span></div></div></div>
-          <figcaption>That's me.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <div class="marquee" aria-hidden="true"><div class="track"><div class="grp"><span>UI Design</span><span>UX Research</span><span>Prototyping</span><span>Wireframing</span><span>Design Systems</span><span>Graphic Design</span><span>Figma</span></div><div class="grp"><span>UI Design</span><span>UX Research</span><span>Prototyping</span><span>Wireframing</span><span>Design Systems</span><span>Graphic Design</span><span>Figma</span></div></div></div>
-
-    <section class="section">
-      <div class="wrap">
-        <div class="label"><span>Selected work</span><a class="ulink" href="work.html">All projects</a></div>
-        <div class="tiles">
-          <a class="tile" href="assets/banking-app.png" data-full="assets/banking-app.png" data-title="Banking app redesign" aria-label="Open Banking app redesign full image">
-            <div class="art shot" style="--c:color-mix(in srgb,var(--ink) 7%,var(--bg))">
-              <img src="assets/banking-app.png" alt="Banking app home screen" width="393" height="808">
-            </div>
-            <div class="info-row"><h3>Banking app redesign</h3><span>2026</span></div>
-            <p class="desc">Simpler onboarding for a mobile banking app.</p>
-          </a>
-          <a class="tile" href="assets/online-store.webp" data-full="assets/online-store.webp" data-title="Jewelry by SH — online store" aria-label="Open Jewelry by SH full design">
-            <div class="art web" style="--c:color-mix(in srgb,var(--ink) 7%,var(--bg))">
-              <div class="frame"><span></span><img src="assets/online-store.webp" alt="Jewelry by SH online store homepage" width="1308" height="2000" loading="lazy"></div>
-            </div>
-            <div class="info-row"><h3>Jewelry by SH</h3><span>2026</span></div>
-            <p class="desc">Online store design for a jewellery brand.</p>
-          </a>
-          <a class="tile" href="assets/dashboard.webp" data-full="assets/dashboard.webp" data-title="Analytics dashboard" aria-label="Open Analytics dashboard full image">
-            <div class="art web" style="--c:color-mix(in srgb,var(--ink) 7%,var(--bg))">
-              <div class="frame wide"><span></span><img src="assets/dashboard.webp" alt="Admin analytics dashboard" width="2000" height="1370" loading="lazy"></div>
-            </div>
-            <div class="info-row"><h3>Analytics dashboard</h3><span>2026</span></div>
-            <p class="desc">Orders, weekly analytics and team tasks in one view.</p>
-          </a>
-          <a class="tile" href="assets/al-haseeb-logo.jpg" data-full="assets/al-haseeb-logo.jpg" data-fit="1" data-title="Al Haseeb Foundation — logo" aria-label="Open Al Haseeb Foundation logo full image">
-            <div class="art logo-art" style="--c:color-mix(in srgb,var(--ink) 7%,var(--bg))">
-              <img src="assets/al-haseeb-logo.jpg" alt="Al Haseeb Foundation logo" width="1600" height="1600" loading="lazy">
-            </div>
-            <div class="info-row"><h3>Al Haseeb Foundation</h3><span>2026</span></div>
-            <p class="desc">Logo design with Arabic calligraphy in a green and gold roundel.</p>
-          </a>
+        <div class="stage" aria-hidden="true">
+          <div class="glow"></div>
+          <div class="m-web"><span class="bar"></span><img src="assets/online-store.webp" alt="" decoding="async" fetchpriority="high"></div>
+          <img class="m-phone p1" src="assets/banking-app.png" alt="" decoding="async">
+          <img class="m-phone p2" src="assets/food-app-home.png" alt="" decoding="async">
         </div>
-        <p style="margin-top:50px"><a class="btn" href="work.html">View all work →</a></p>
       </div>
-    </section>
-
-    <section class="section">
-      <div class="wrap">
-        <div class="label"><span>How I work</span></div>
-        <h2>Understand first, <em>then</em> design.</h2>
-        <div class="cols">
-          <div><span class="n">01</span><h3>Listen</h3><p>I start with the people using the product and what they're trying to get done.</p></div>
-          <div><span class="n">02</span><h3>Sketch &amp; test</h3><p>Quick wireframes and Figma prototypes, so ideas get tested before they get expensive.</p></div>
-          <div><span class="n">03</span><h3>Polish</h3><p>Clean visuals, consistent components, and files that are easy for developers to build from.</p></div>
+      <div class="wrap stats-wrap">
+        <div class="stats">
+          <div class="stat"><b data-to="1" data-suf="+">1+</b><span>Year of experience</span></div>
+          <div class="stat"><b data-to="18">18</b><span>Projects designed</span></div>
+          <div class="stat"><b data-to="9">9</b><span>Mobile app projects</span></div>
+          <div class="stat"><b data-to="9">9</b><span>Website projects</span></div>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="sec" id="work">
       <div class="wrap">
-        <div class="label"><span>Got a project?</span></div>
-        <p class="big"><a href="contact.html">Contact us</a></p>
+        <div class="sec-head">
+          <div><span class="eyebrow">Selected work</span><h2 class="h2">Latest projects</h2></div>
+          <p>A few recent apps, websites and dashboards. Tap any project to see the full screens.</p>
+        </div>
+        <div class="pgrid">
+          <a class="pcard" data-cat="app" href="assets/banking-app.png" data-full="assets/banking-app.png" data-title="Banking app redesign" aria-label="Open Banking app redesign">
+            <div class="pimg v-phone"><img src="assets/banking-app.png" alt="Banking app home screen with balance, quick actions and transactions" loading="lazy" decoding="async"></div>
+            <div class="pmeta"><div><h3>Banking app redesign</h3><p>Mobile app · UX research, UI, prototype</p></div><span class="pview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg> View project</span></div>
+          </a>          <a class="pcard" data-cat="web app" href="assets/online-store.webp" data-full="assets/online-store.webp|assets/jewelry-app.png" data-title="Jewelry by SH — website &amp; app" aria-label="Open Jewelry by SH, 2 screens">
+            <div class="pimg v-combo"><div class="frame"><span class="bar"></span><img src="assets/online-store.webp" alt="Jewelry by SH online store homepage" loading="lazy" decoding="async"></div><img class="ph" src="assets/jewelry-app.png" alt="Jewelry by SH mobile app home screen" loading="lazy" decoding="async"></div>
+            <div class="pmeta"><div><h3>Jewelry by SH</h3><p>E‑commerce website + mobile app</p></div><span class="pview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg> View project</span></div>
+          </a>          <a class="pcard" data-cat="dash" href="assets/dashboard.webp" data-full="assets/dashboard.webp|assets/dashboard-team.webp" data-title="Analytics dashboard" aria-label="Open Analytics dashboard, 2 screens">
+            <div class="pimg v-wide"><div class="frame"><span class="bar"></span><img src="assets/dashboard.webp" alt="Perfume company admin dashboard" loading="lazy" decoding="async"></div></div>
+            <div class="pmeta"><div><h3>Analytics dashboard</h3><p>Admin dashboard for a perfume company</p></div><span class="pview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg> View project</span></div>
+          </a>          <a class="pcard" data-cat="web" href="assets/barber-shop.webp" data-full="assets/barber-shop.webp" data-title="Barber Shop — website" aria-label="Open Barber Shop">
+            <div class="pimg v-web"><div class="frame"><span class="bar"></span><img src="assets/barber-shop.webp" alt="Barber shop website homepage" loading="lazy" decoding="async"></div></div>
+            <div class="pmeta"><div><h3>Barber Shop</h3><p>Business website with booking</p></div><span class="pview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg> View project</span></div>
+          </a>          <a class="pcard" data-cat="app" href="assets/food-app-splash.png" data-full="assets/food-app-splash.png|assets/food-app-onboarding.png|assets/food-app-home.png" data-title="Fast Food app" aria-label="Open Fast Food app, 3 screens">
+            <div class="pimg v-phones"><img src="assets/food-app-onboarding.png" alt="Fast food app onboarding screen" loading="lazy" decoding="async"><img src="assets/food-app-home.png" alt="Fast food app home screen" loading="lazy" decoding="async"></div>
+            <div class="pmeta"><div><h3>Fast Food app</h3><p>Food ordering app · 3 screens</p></div><span class="pview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg> View project</span></div>
+          </a>          <a class="pcard" data-cat="web app" href="assets/trend-by-me.webp" data-full="assets/trend-by-me.webp|assets/trend-app-orders.png" data-title="Trend by Me — website &amp; app" aria-label="Open Trend by Me, 2 screens">
+            <div class="pimg v-combo"><div class="frame"><span class="bar"></span><img src="assets/trend-by-me.webp" alt="Trend by Me online store homepage" loading="lazy" decoding="async"></div><img class="ph" src="assets/trend-app-orders.png" alt="Trend by Me app, My Orders screen" loading="lazy" decoding="async"></div>
+            <div class="pmeta"><div><h3>Trend by Me</h3><p>E‑commerce website + mobile app</p></div><span class="pview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg> View project</span></div>
+          </a>        </div>
+        <div class="view-all"><a class="btn" href="work.html">View all 18 projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+    </section>
+
+    <section class="sec" id="services">
+      <div class="wrap">
+        <span class="eyebrow">Services</span>
+        <h2 class="h2"><span class="dim">Services that make</span> products easy to use.</h2>
+        <div class="svc-grid">
+          <div>
+            <p class="small-label">My tools</p>
+            <div class="tools">
+              <span class="tool" title="Figma"><svg viewBox="0 0 38 57" aria-hidden="true"><path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg><span class="sr">Figma</span></span>
+              <span class="tool" title="Adobe Photoshop"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#001e36"/><text x="20" y="27" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" fill="#31a8ff">Ps</text></svg><span class="sr">Adobe Photoshop</span></span>
+              <span class="tool" title="Adobe Illustrator"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#330000"/><text x="20" y="27" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" fill="#ff9a00">Ai</text></svg><span class="sr">Adobe Illustrator</span></span>
+            </div>
+            <p class="tool-names">Figma · Adobe Photoshop · Adobe Illustrator</p>
+          </div>
+          <div class="svc-list">
+            <div class="svc"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg></span><div><h3>UI Design</h3><p>Clean, modern screens for websites and mobile apps, with a clear visual hierarchy.</p></div></div>
+            <div class="svc"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><div><h3>UX Research</h3><p>Understanding users, their goals and pain points before drawing a single screen.</p></div></div>
+            <div class="svc"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="18" height="7" rx="1"/></svg></span><div><h3>Wireframing</h3><p>Quick layouts to plan the structure and flow of every page.</p></div></div>
+            <div class="svc"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l13 8-13 8z"/></svg></span><div><h3>Prototyping</h3><p>Clickable Figma prototypes, so ideas get tested early.</p></div></div>
+            <div class="svc"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg></span><div><h3>Logo &amp; Graphic Design</h3><p>Logos, posters and social media visuals that keep a brand consistent.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="sec" id="about">
+      <div class="wrap">
+        <span class="eyebrow">About me</span>
+        <h2 class="h2"><span class="dim">Designing experiences</span> that feel effortless.</h2>
+        <div class="about-grid">
+          <div class="me-card">
+            <figure class="photo"><img src="assets/profile.jpg?v=2" alt="Syed Muhammad Hunain" loading="lazy" decoding="async"><div class="photo-ticker" aria-hidden="true"><div class="track"><div class="grp"><span>UI/UX Designer</span><span>UI/UX Designer</span><span>UI/UX Designer</span><span>UI/UX Designer</span><span>UI/UX Designer</span></div><div class="grp"><span>UI/UX Designer</span><span>UI/UX Designer</span><span>UI/UX Designer</span><span>UI/UX Designer</span><span>UI/UX Designer</span></div></div></div></figure>
+            <div class="me-meta"><div><b>Syed Muhammad Hunain</b><small>UI/UX Designer</small></div><a href="contact.html" aria-label="Contact me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          </div>
+          <div class="bio">
+            <p class="lead">Hi, I'm Syed Muhammad Hunain. I'm a UI/UX Designer with over 1 year of experience in designing modern, user-friendly, and visually appealing digital experiences.</p>
+            <p>I specialize in creating clean interfaces, intuitive layouts, and responsive designs that make websites and mobile apps easy to use.</p>
+            <p>My goal is to design products that are not only beautiful but also simple, functional, and enjoyable for users.</p>
+            <p class="hist-title">Education</p>
+            <div class="hist"><div class="hist-row"><div><b>Usman Islamic School</b><small>Grade 9</small></div><span class="yr">2025 – Present</span></div></div>
+            <a class="more" href="about.html">More about me <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <span class="eyebrow">FAQ</span>
+        <h2 class="h2"><span class="dim">Questions?</span> Here are the answers.</h2>
+        <div class="faq">
+          <details><summary><span class="num">01</span><span>What do you design?</span><span class="plus" aria-hidden="true"></span></summary><div class="ans">Mobile apps, websites, admin dashboards and logos. You can see examples of each on my <a href="work.html">Work page</a>.</div></details>
+          <details><summary><span class="num">02</span><span>Which tools do you use?</span><span class="plus" aria-hidden="true"></span></summary><div class="ans">I design mainly in Figma, and use Adobe Photoshop and Adobe Illustrator for images and graphics.</div></details>
+          <details><summary><span class="num">03</span><span>How much experience do you have?</span><span class="plus" aria-hidden="true"></span></summary><div class="ans">Over 1 year. In that time I have designed 18 projects across mobile apps, websites, a dashboard and a logo.</div></details>
+          <details><summary><span class="num">04</span><span>How can I contact you?</span><span class="plus" aria-hidden="true"></span></summary><div class="ans">Email me at <a href="mailto:syed.muhammad.hunain1@gmail.com">syed.muhammad.hunain1@gmail.com</a> or message me on WhatsApp at <a href="https://wa.me/923240232403" target="_blank" rel="noopener noreferrer">+92 324 0232403</a>. You can also find me on LinkedIn and Behance.</div></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec dark cta-sec">
+      <div class="wrap">
+        <h2 class="h2"><span class="dim">Have a project in mind?</span> Let's talk.</h2>
+        <p>Send me an email or a WhatsApp message and tell me what you're building.</p>
+        <div class="cta-row">
+          <a class="btn light" href="contact.html">Contact me</a>
+          <a class="btn ghost" href="https://wa.me/923240232403" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path fill="currentColor" d="M8.8 7.9c.2-.4.5-.4.8-.4h.6c.2 0 .4.1.5.4l.8 1.9c.1.2 0 .5-.1.7l-.6.7c-.1.1-.1.3 0 .5.6 1.1 1.5 2 2.6 2.6.2.1.4.1.5 0l.7-.6c.2-.2.5-.2.7-.1l1.9.8c.3.1.4.3.4.5v.6c0 .3 0 .6-.4.8-.6.4-1.4.6-2.2.4-2.6-.6-5-3-5.6-5.6-.2-.8 0-1.6.4-2.2z"/></svg> WhatsApp</a>
+        </div>
       </div>
     </section>
   </main>
 
+  <div class="fbar" role="complementary" aria-label="Quick contact">
+    <a class="fb-dark" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span>Contact</span></a>
+    <a class="fb-light" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=syed.muhammad.hunain1@gmail.com&amp;su=Portfolio%20enquiry" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10 14"/><path d="M21 3 14 21l-4-7-7-4z"/></svg><span>Email me</span></a>
+  </div>
   <footer class="site-footer">
     <div class="wrap">
       <div class="f-top">
         <div class="f-intro">
           <span class="f-pill"><i></i>Got a project in mind?</span>
-          <p class="f-big">Design that feels <em>effortless</em>.</p>
+          <p class="f-big"><span class="dim">Design that feels</span> effortless.</p>
           <p class="f-sub">I'm Syed Muhammad Hunain, a UI/UX designer making apps and websites easy to use.</p>
           <a class="f-btn" href="contact.html">Contact us</a>
           <div class="f-social" aria-label="Social links">
             <a href="https://www.linkedin.com/in/thesyedhuna13d/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.6c0-1.34-.03-3.06-1.86-3.06-1.87 0-2.15 1.46-2.15 2.96V21H9z"/></svg></a>
             <a href="https://www.behance.net/thesyedhuna13d" target="_blank" rel="noopener noreferrer" aria-label="Behance" title="Behance"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="17" text-anchor="middle" fill="currentColor" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="14" letter-spacing="-.5">Bē</text></svg></a>
             <a href="https://wa.me/923240232403" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path fill="currentColor" d="M8.8 7.9c.2-.4.5-.4.8-.4h.6c.2 0 .4.1.5.4l.8 1.9c.1.2 0 .5-.1.7l-.6.7c-.1.1-.1.3 0 .5.6 1.1 1.5 2 2.6 2.6.2.1.4.1.5 0l.7-.6c.2-.2.5-.2.7-.1l1.9.8c.3.1.4.3.4.5v.6c0 .3 0 .6-.4.8-.6.4-1.4.6-2.2.4-2.6-.6-5-3-5.6-5.6-.2-.8 0-1.6.4-2.2z"/></svg></a>
-            <a href="mailto:syed.muhammad.hunain1@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></g></svg></a>
+            <a href="mailto:syed.muhammad.hunain1@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></a>
           </div>
         </div>
         <div class="f-col" role="navigation" aria-label="Footer pages">
           <h4>Pages</h4>
           <a href="index.html">Home</a>
-          <a href="about.html">About</a>
           <a href="work.html">Work</a>
+          <a href="about.html">About</a>
           <a href="contact.html">Contact</a>
         </div>
         <div class="f-col">
@@ -140,9 +205,9 @@
       </div>
       <div class="f-mark" aria-hidden="true"><span>Syed Muhammad Hunain</span></div>
       <div class="f-bottom">
-        <span>© <span class="year"></span> Syed Muhammad Hunain. All rights reserved.</span>
+        <span>© <span class="year">2026</span> Syed Muhammad Hunain. All rights reserved.</span>
         <span class="f-made">Designed &amp; built by Hunain</span>
-        <a href="#top-of-page" class="f-top-link" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><span aria-hidden="true">↑</span></a>
+        <a href="#main" class="f-top-link" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><span aria-hidden="true">↑</span></a>
       </div>
     </div>
   </footer>
