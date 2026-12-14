@@ -466,3 +466,4 @@ body.hire-open .hire > *:nth-child(6){animation-delay:.32s}
 .hire-alt{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .hire-alt .btn{height:46px;padding:0 20px;font-size:.95rem}
 .hire-alt .btn.ghost{color:var(--ink)}
+#services{scroll-margin-top:24px}

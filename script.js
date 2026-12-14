@@ -453,3 +453,44 @@
     panel.querySelector('#hire-name').focus();
   });
 })();
+/* ================= /services address ================= */
+// /services shows the Services section of the Home page with a clean address.
+(() => {
+  'use strict';
+  const target = document.getElementById('services');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const onServices = () => location.pathname.replace(/\/+$/, '') === '/services';
+  const markActive = () => {
+    const on = onServices();
+    document.querySelectorAll('#menu a').forEach(a => {
+      const h = a.getAttribute('href');
+      const active = on ? h === '/services' : (h === '/' && location.pathname === '/');
+      if (h === '/' || h === '/services') {
+        a.classList.toggle('active', active);
+        if (active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      }
+    });
+  };
+  const goTo = smooth => { if (target) target.scrollIntoView({ behavior: smooth && !reduce ? 'smooth' : 'auto', block: 'start' }); };
+  if (onServices()) {
+    markActive();
+    if (document.readyState === 'complete') goTo(false); else window.addEventListener('load', () => goTo(false));
+  }
+  if (!target) return; // on other pages the link simply opens /services
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href="/services"]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const nav = document.getElementById('nav');
+    if (nav) { nav.classList.remove('open'); const dots = nav.querySelector('.dots'); if (dots) dots.setAttribute('aria-expanded', 'false'); }
+    if (!onServices()) history.pushState(null, '', '/services');
+    markActive();
+    goTo(true);
+  }, true);
+  window.addEventListener('popstate', () => {
+    markActive();
+    if (onServices()) goTo(true);
+    else if (location.pathname === '/') window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+})();
