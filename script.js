@@ -4,7 +4,7 @@
   const html = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const introDelay = html.classList.contains('intro') ? 1900 : (html.classList.contains('pt-in') ? 650 : 0);
+  const introDelay = html.classList.contains('intro') ? 1300 : (html.classList.contains('pt-in') ? 450 : 0);
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const isMobile = () => window.innerWidth <= 860;
@@ -31,19 +31,25 @@
     if (e.key === 'Escape' && nav && nav.classList.contains('open')) { setOpen(false); if (dots) dots.focus(); }
   });
 
-  /* ---------- scroll: compact nav + floating contact bar ---------- */
+  /* ---------- scroll: floating contact bar ---------- */
+  // The menu always stays fully visible. The contact bar shows after the hero;
+  // on phones it only shows while scrolling up, so it never covers what you read.
   const fbar = $('.fbar');
   let lastY = window.scrollY, ticking = false;
   const onScroll = () => {
     ticking = false;
     const y = window.scrollY;
-    if (nav) {
-      if (isMobile() || y < 120) { nav.classList.remove('compact'); if (y < 120) pinned = false; }
-      else if (!pinned && y > lastY + 6) nav.classList.add('compact');
-    }
+    if (nav) nav.classList.remove('compact');
     if (fbar) {
       const nearEnd = y + window.innerHeight > document.documentElement.scrollHeight - 220;
-      fbar.classList.toggle('show', y > window.innerHeight * 0.6 && !nearEnd);
+      const blocked = y < window.innerHeight * 0.6 || nearEnd || (nav && nav.classList.contains('open')) || document.body.classList.contains('hire-open') || document.body.classList.contains('lb-lock');
+      let show;
+      if (blocked) show = false;
+      else if (!isMobile()) show = true;
+      else if (y < lastY - 3) show = true;
+      else if (y > lastY + 3) show = false;
+      else show = fbar.classList.contains('show');
+      fbar.classList.toggle('show', show);
     }
     lastY = y;
   };
@@ -51,35 +57,60 @@
   window.addEventListener('resize', onScroll);
   onScroll();
 
-  /* ---------- image viewer (one or more screens per project) ---------- */
+  /* ---------- project viewer: screens + details + previous / next ---------- */
   const viewLinks = $$('[data-full]');
   if (viewLinks.length) {
     const box = document.createElement('div');
     box.className = 'lightbox';
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-modal', 'true');
-    box.setAttribute('aria-label', 'Project images');
-    box.innerHTML = '<button class="lb-close" type="button" aria-label="Close">×</button><p class="lb-title"></p><div class="lb-imgs"></div>';
+    box.setAttribute('aria-labelledby', 'lb-title');
+    box.innerHTML =
+      '<button class="lb-close" type="button" aria-label="Close">×</button>' +
+      '<div class="lb-head"><p class="lb-count"></p><h2 class="lb-title" id="lb-title"></h2><p class="lb-type"></p><p class="lb-desc"></p></div>' +
+      '<div class="lb-imgs"></div>' +
+      '<div class="lb-nav"><button class="lb-prev" type="button" aria-label="Previous project">← <span>Previous</span></button><button class="lb-next" type="button" aria-label="Next project"><span>Next</span> →</button></div>';
     document.body.appendChild(box);
-    const imgs = $('.lb-imgs', box), title = $('.lb-title', box), closeBtn = $('.lb-close', box);
-    let last = null;
-    const open = a => {
-      last = a;
+    const imgs = $('.lb-imgs', box), title = $('.lb-title', box), count = $('.lb-count', box), type = $('.lb-type', box), desc = $('.lb-desc', box);
+    const closeBtn = $('.lb-close', box), prevBtn = $('.lb-prev', box), nextBtn = $('.lb-next', box);
+    let last = null, list = [], idx = 0;
+    const visible = () => viewLinks.filter(a => !a.hidden && a.offsetParent !== null);
+    const show = a => {
       const srcs = a.dataset.full.split('|').map(s => s.trim()).filter(Boolean);
+      const name = a.querySelector('h3') ? a.querySelector('h3').textContent : (a.dataset.title || '');
+      const kind = a.querySelector('.pmeta p') ? a.querySelector('.pmeta p').textContent : '';
       imgs.innerHTML = '';
       srcs.forEach((src, n) => {
         const im = document.createElement('img');
         im.src = src;
         im.decoding = 'async';
-        im.alt = (a.dataset.title || 'Project image') + (srcs.length > 1 ? ' — screen ' + (n + 1) : '');
-        if (a.dataset.fit) im.style.maxHeight = 'calc(100vh - 160px)';
+        im.alt = name + (srcs.length > 1 ? ' — screen ' + (n + 1) + ' of ' + srcs.length : '');
+        if (a.dataset.fit) im.style.maxHeight = 'calc(100vh - 260px)';
         imgs.appendChild(im);
       });
-      title.textContent = (a.dataset.title || '') + (srcs.length > 1 ? '  ·  ' + srcs.length + ' screens' : '');
+      title.textContent = name;
+      type.textContent = kind + (srcs.length > 1 && !/screen/i.test(kind) ? '  ·  ' + srcs.length + ' screens' : '');
+      desc.textContent = a.dataset.desc || '';
+      desc.hidden = !a.dataset.desc;
+      count.textContent = list.length > 1 ? (idx + 1) + ' / ' + list.length : '';
+      prevBtn.hidden = nextBtn.hidden = list.length < 2;
       box.scrollTop = 0;
+    };
+    const open = a => {
+      last = a;
+      list = visible();
+      idx = Math.max(0, list.indexOf(a));
+      show(a);
       box.classList.add('open');
       document.body.classList.add('lb-lock');
+      if (fbar) fbar.classList.remove('show');
       closeBtn.focus();
+    };
+    const step = dir => {
+      if (list.length < 2) return;
+      idx = (idx + dir + list.length) % list.length;
+      last = list[idx];
+      show(last);
     };
     const close = () => {
       box.classList.remove('open');
@@ -87,19 +118,35 @@
       if (last) last.focus();
     };
     viewLinks.forEach(a => a.addEventListener('click', e => { e.preventDefault(); open(a); }));
-    box.addEventListener('click', e => { if (!e.target.closest('.lb-imgs img')) close(); });
+    prevBtn.addEventListener('click', e => { e.stopPropagation(); step(-1); });
+    nextBtn.addEventListener('click', e => { e.stopPropagation(); step(1); });
+    closeBtn.addEventListener('click', close);
+    box.addEventListener('click', e => { if (!e.target.closest('.lb-imgs img, .lb-head, .lb-nav')) close(); });
     document.addEventListener('keydown', e => {
       if (!box.classList.contains('open')) return;
       if (e.key === 'Escape') close();
-      if (e.key === 'Tab') { e.preventDefault(); closeBtn.focus(); }
+      else if (e.key === 'ArrowRight') step(1);
+      else if (e.key === 'ArrowLeft') step(-1);
+      else if (e.key === 'Tab') {
+        const items = [closeBtn, prevBtn, nextBtn].filter(b => !b.hidden);
+        const i = items.indexOf(document.activeElement);
+        e.preventDefault();
+        items[(i + (e.shiftKey ? -1 : 1) + items.length) % items.length].focus();
+      }
     });
   }
-
   /* ---------- work filters ---------- */
   const fbtns = $$('.filters button');
   if (fbtns.length) {
     const cards = $$('.pcard');
     const empty = $('.empty');
+    fbtns.forEach(b => {
+      const f = b.dataset.f;
+      const n = f === 'all' ? cards.length : cards.filter(c => c.dataset.cat.split(' ').includes(f)).length;
+      let sup = b.querySelector('sup');
+      if (!sup) { sup = document.createElement('sup'); b.appendChild(sup); }
+      sup.textContent = n;
+    });
     fbtns.forEach(b => b.addEventListener('click', () => {
       fbtns.forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
       const f = b.dataset.f;
@@ -203,12 +250,12 @@
       const a = e.target.closest('a[href]');
       if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       if (a.target === '_blank' || a.hasAttribute('data-full') || a.hasAttribute('download')) return;
-      if (a.origin !== location.origin || !/(\.html|\/)$/.test(a.pathname)) return;
+      if (a.origin !== location.origin || !/(\.html|\/|\/[^./]+)$/.test(a.pathname)) return;
       if (a.pathname === location.pathname && a.hash) return;
       e.preventDefault();
       try { sessionStorage.setItem('pt', '1'); } catch (err) {}
       html.classList.add('pt-out');
-      setTimeout(() => { location.href = a.href; }, 560);
+      setTimeout(() => { location.href = a.href; }, 340);
     });
   }
 
@@ -392,7 +439,10 @@
       panel.classList.add('sent');
     } catch (err) {
       status.classList.add('err');
-      status.innerHTML = 'Sorry, the message could not be sent right now. You can <a href="' + fallback(name, message) + '" target="_blank" rel="noopener noreferrer">send it through Gmail instead</a>.';
+      const wa = 'https://wa.me/923240232403?text=' + encodeURIComponent('Hi Hunain, I am ' + name + ' (' + email + '). ' + message);
+      status.innerHTML = 'The form could not send your message right now. Your text is saved, so send it with one tap instead:' +
+        '<span class="hire-alt"><a class="btn" href="' + fallback(name, message) + '" target="_blank" rel="noopener noreferrer">Send via Gmail</a>' +
+        '<a class="btn ghost" href="' + wa + '" target="_blank" rel="noopener noreferrer">Send on WhatsApp</a></span>';
     } finally {
       sendBtn.disabled = false;
       sendBtn.querySelector('span').textContent = 'Send Message';

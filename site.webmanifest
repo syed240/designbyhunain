@@ -2,7 +2,7 @@
   "name": "Syed Muhammad Hunain — UI/UX Designer",
   "short_name": "Hunain",
   "description": "Portfolio of Syed Muhammad Hunain, a UI/UX designer.",
-  "start_url": "index.html",
+  "start_url": "/",
   "display": "standalone",
   "background_color": "#0a0a0a",
   "theme_color": "#0a0a0a",
