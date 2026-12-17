@@ -1,3 +1,20 @@
+/* Opened straight from the folder (file://): clean links like /work become work.html.
+   On the live site (Vercel) nothing changes and the clean addresses stay. */
+(() => {
+  if (location.protocol !== 'file:') return;
+  const toFile = h => {
+    if (h === '/') return 'index.html';
+    if (h === '/services') return 'index.html#services';
+    if (h.startsWith('/#')) return 'index.html' + h.slice(1);
+    if (h.startsWith('/assets/')) return h.slice(1);
+    const m = h.match(/^\/([a-z0-9-]+)(#.*)?$/i);
+    return m ? m[1] + '.html' + (m[2] || '') : null;
+  };
+  document.querySelectorAll('a[href^="/"]').forEach(a => {
+    const f = toFile(a.getAttribute('href'));
+    if (f) a.setAttribute('href', f);
+  });
+})();
 /* Syed Muhammad Hunain — portfolio scripts */
 (() => {
   'use strict';
@@ -388,7 +405,7 @@
   };
 
   // every "Contact" button opens the panel instead of leaving the page
-  const triggers = '[data-hire], .nav-cta, .fb-dark, .pill-cta, .cta-row .btn.light, .f-btn, .me-meta a';
+  const triggers = '[data-hire], .nav-cta, .fb-dark, .pill-cta:not([download]), .cta-row .btn.light, .f-btn, .me-meta a';
   document.addEventListener('click', e => {
     const t = e.target.closest(triggers);
     if (!t || e.metaKey || e.ctrlKey || e.shiftKey) return;
